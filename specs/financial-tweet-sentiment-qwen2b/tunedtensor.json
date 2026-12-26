@@ -34,6 +34,5 @@
       "output": "{\"sentiment\":\"bearish\",\"label\":0,\"rationale\":\"The post expresses a bearish market signal.\"}"
     }
   ],
-  "eval_cases": [],
   "id": "2f9c1cd3-2b6a-4da0-8fea-875cb929b681"
 }
