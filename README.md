@@ -8,13 +8,26 @@ This repository is intentionally simple. Each example is centered on one file:
 tunedtensor.json
 ```
 
-That JSON file is the behavior spec. It contains the task description, system prompt, guidelines, constraints, examples, and base model.
+For specialist training, that JSON file is the behavior spec. It contains the task description, system prompt, guidelines, constraints, examples, and base model.
 
 Optional notes can sit beside the spec when they are useful:
 
 - `dataset-card.md`
 - `model-card.md`
 - `eval.md`
+
+## Compression experiment
+
+[Qwen3.5-4B INT4 with optional distillation](specs/qwen35-4b-int4/eval.md)
+uses the experimental compression engine in TT 0.36.0. On a local
+BF16-capable CUDA GPU with uv installed, run
+
+```sh
+tt pipeline run --spec specs/qwen35-4b-int4/tunedtensor.json
+```
+
+Add `--dry-run` to preview the work. See [the model card](specs/qwen35-4b-int4/model-card.md)
+to try the published weights without training.
 
 ## Template
 

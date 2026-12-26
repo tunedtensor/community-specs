@@ -1,0 +1,19 @@
+{
+  "engine": "compression",
+  "version": 1,
+  "name": "Qwen3.5-4B 4-bit self-distillation",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "quantization": "int4",
+  "distillation": {
+    "dataset": "mlabonne/harmless_alpaca",
+    "rank": 8,
+    "steps": 96,
+    "learning_rate": 0.00035
+  },
+  "evaluation": {
+    "suites": ["arc_challenge", "winogrande", "hellaswag", "mmlu"],
+    "examples_per_suite": 250,
+    "seeds": [42, 2026]
+  }
+}
