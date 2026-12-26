@@ -1,0 +1,23 @@
+{
+  "engine": "compression",
+  "version": 1,
+  "name": "Muse Glimmer 1.5 30B GGUF Q4_K_M",
+  "base_model": "meta-models/Muse-Glimmer-1.5-30B",
+  "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+  "quantization": "q4_k_m",
+  "distillation": null,
+  "evaluation": {
+    "suites": [
+      "arc_challenge",
+      "winogrande",
+      "hellaswag",
+      "mmlu"
+    ],
+    "examples_per_suite": 250,
+    "seeds": [
+      42,
+      2026
+    ],
+    "generated": "muse-512"
+  }
+}
