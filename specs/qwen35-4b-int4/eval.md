@@ -54,25 +54,26 @@ takes about 9.34 GB and the complete student bundle about 2.42 GB.
 TT keeps model and dataset files local. Respect the original licenses and
 access terms for every input. This example distributes no weights or rows.
 
-## Independent training repeat through TT
+## What happened when we ran it again
 
 The experimental CLI ran the bundled spec on the same Spark with a
 verified cached base and freshly fetched input rows. It completed the
 96-step training and both samples in about 14 minutes with the runtime
 already cached. All eight ordered sample hashes matched the original.
 
-| Variant | Original | CLI repeat | Changed correctness out of 2,000 |
+| Variant | Original | CLI repeat | Questions that switched between right and wrong |
 | --- | ---: | ---: | ---: |
 | BF16 | 78.15% | 78.15% | 0 |
 | 4-bit | 76.60% | 76.60% | 0 |
 | 4-bit plus correction | 77.00% | 76.55% | 29 |
 
-The packed weight file was byte-identical. Despite a fixed seed the trained
-correction differed. It reached 766 and 765 correct on the two samples,
-retaining 97.95% of the baseline overall. It fixed 25 answers and lost 26
-against 4-bit alone. The small advantage of distillation in the initial
-trial did not repeat. Use 4-bit alone for the smaller artifact unless
-distillation shows a repeatable benefit on the intended task. Both repeat
-variants cleared the pilot thresholds. These runs used one machine and
-the same questions, so they do not test portability across GPUs or provide
-another independent test set.
+We got exactly the same 4-bit file both times, down to the last byte.
+Training the correction again with the same seed gave us a different
+result. It fixed 25 answers and got 26 wrong that the 4-bit model had
+answered correctly. That left us with 1,531 right, one fewer than we
+got by stopping after quantization.
+
+For this workload we'd keep the 4-bit file and skip the extra training.
+Both runs used the same Spark and questions. If you try it on another
+machine, we'd be interested in your GPU and the three scores TT prints
+at the end.
