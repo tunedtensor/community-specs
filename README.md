@@ -16,7 +16,13 @@ Optional notes can sit beside the spec when they are useful:
 - `model-card.md`
 - `eval.md`
 
-## Compression experiment
+## Compression experiments
+
+[Muse Glimmer 1.5 30B Q4_K_M](specs/muse15-30b-gguf/eval.md) exports a standalone GGUF and compares its answers in llama.cpp with the BF16 original. [Download the GGUF](specs/muse15-30b-gguf/model-card.md) to run it without TT.
+
+```sh
+tt pipeline run --spec specs/muse15-30b-gguf/tunedtensor.json
+```
 
 [Qwen3.5-4B INT4 with optional distillation](specs/qwen35-4b-int4/eval.md)
 uses the experimental compression engine in TT 0.36.0. On a local
